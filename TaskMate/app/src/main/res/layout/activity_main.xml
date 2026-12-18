@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+<com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?attr/actionBarSize" app:title="@string/app_name"  />
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="4dp" android:paddingBottom="96dp">
+<TextView android:id="@+id/textGreeting" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="4dp" android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:id="@+id/textPercent" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleMedium" />
+<ProgressBar android:id="@+id/progressDone" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="100" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceLabelLarge" android:text="@string/next_deadline" android:paddingTop="12dp"/>
+<TextView android:id="@+id/textNext" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardPending" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/countPending" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/status_pending" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pending" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardProgress" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/countProgress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/status_progress" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/in_progress" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardCompleted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/countCompleted" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/status_done" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/completed" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardOverdue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" android:clickable="true" android:focusable="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/countOverdue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/status_overdue" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/overdue" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
+<com.google.android.material.card.MaterialCardView android:id="@+id/cardTotal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp" android:clickable="true" android:focusable="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+    <TextView android:id="@+id/countTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/colorPrimary" android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/total" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+<com.google.android.material.button.MaterialButton android:id="@+id/buttonViewAll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/view_all" />
+<com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleSmall" android:text="@string/quote_title" />
+<TextView android:id="@+id/textQuote" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp" />
+<com.google.android.material.button.MaterialButton android:id="@+id/buttonNewQuote" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/new_quote" />
+  </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+</LinearLayout>
+</ScrollView>
+</LinearLayout>
+<com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton android:id="@+id/fabAdd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="16dp" android:text="@string/add_assignment" />
+</FrameLayout>
